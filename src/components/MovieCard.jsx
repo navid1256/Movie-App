@@ -1,0 +1,51 @@
+import "../assets/css/MovieCard.css"
+import { useMovieContext } from "../contexts/useMovieContext"
+
+function MovieCard({ movie }) {
+    const { addFavorite, removeFavorite, isFavorite } = useMovieContext();
+    const favorite = isFavorite(movie.id);
+    const rating = Number.isFinite(movie.vote_average)
+        ? movie.vote_average.toFixed(1)
+        : null;
+
+    function onFavoriteClick(e) {
+        e.preventDefault();
+        if (favorite) {
+            removeFavorite(movie.id);
+        } else {
+            addFavorite(movie);
+        }
+    }
+
+    return (
+        <div className="movie-card">
+            <div className="movie-poster">
+                <img src={`https://image.tmdb.org/t/p/w500${movie.poster_path}`} alt={movie.title} />
+                <div>
+                    <button
+                        type="button"
+                        className={`favorite-btn ${favorite ? 'favorited' : ''}`}
+                        aria-pressed={favorite}
+                        onClick={onFavoriteClick}
+                    >
+                        ❤
+                    </button>
+                </div>
+            </div>
+            <div className="movie-info">
+                <h3>{movie.title}</h3>
+                <div className="movie-meta">
+                    <p>{movie.release_date}</p>
+                    {rating !== null && (
+                        <p className="movie-rating" aria-label={`Rating ${rating} out of 10`}>
+                            <span aria-hidden="true">★</span> {rating}
+                        </p>
+                    )}
+                </div>
+            </div>
+        </div>
+
+    );
+}
+
+export default MovieCard;
