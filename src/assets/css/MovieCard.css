@@ -13,6 +13,21 @@
     transform: translateY(-5px);
 }
 
+.movie-card-link,
+.movie-card-link:hover {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    color: inherit;
+    font-weight: inherit;
+}
+
+.movie-card-link:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: -2px;
+    border-radius: inherit;
+}
+
 .movie-poster {
     position: relative;
     aspect-ratio: 2/3;

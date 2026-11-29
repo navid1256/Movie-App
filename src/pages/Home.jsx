@@ -1,10 +1,11 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import MovieCard from "../components/MovieCard";
 import MovieCarousel from "../components/MovieCarousel";
 import { useMovieList } from "../hooks/useMovieList";
 import { getMovieTrailer, searchMovies } from "../services/api";
 import { movieCategories } from "../services/movieCategories";
 import HomeHero from "../components/HomeHero";
+import TrailerDialog from "../components/TrailerDialog";
 import "../assets/css/Home.css";
 
 const popularCategory = movieCategories.find(({ slug }) => slug === "popular");
@@ -25,7 +26,6 @@ function Home() {
     const [trailer, setTrailer] = useState(null);
     const [trailerLoading, setTrailerLoading] = useState(false);
     const [trailerError, setTrailerError] = useState("");
-    const trailerDialogRef = useRef(null);
 
     const heroMovies = popularList.movies.filter((movie) => movie.backdrop_path || movie.poster_path);
 
@@ -40,13 +40,6 @@ function Home() {
     }, [heroMovies.length]);
 
     const featuredMovie = heroMovies[heroIndex];
-
-    useEffect(() => {
-        const dialog = trailerDialogRef.current;
-        if (trailer && dialog && !dialog.open) {
-            dialog.showModal();
-        }
-    }, [trailer]);
 
     const handleSearch = async (event) => {
         event.preventDefault();
@@ -130,43 +123,7 @@ function Home() {
                 )}
             </div>
 
-            <dialog
-                ref={trailerDialogRef}
-                className="trailer-dialog"
-                aria-labelledby="trailer-dialog-title"
-                onCancel={() => setTrailer(null)}
-                onClose={() => setTrailer(null)}
-            >
-                {trailer && (
-                    <>
-                        <div className="trailer-dialog-header">
-                            <h2 id="trailer-dialog-title">{trailer.title} — Trailer</h2>
-                            <button
-                                type="button"
-                                className="trailer-close-button"
-                                aria-label="Close trailer"
-                                onClick={() => {
-                                    trailerDialogRef.current?.close();
-                                    setTrailer(null);
-                                }}
-                            >
-                                <svg viewBox="0 0 24 24" aria-hidden="true">
-                                    <path d="m6 6 12 12M18 6 6 18" />
-                                </svg>
-                            </button>
-                        </div>
-                        <div className="trailer-frame">
-                            <iframe
-                                src={`https://www.youtube-nocookie.com/embed/${trailer.key}`}
-                                title={`${trailer.title} trailer`}
-                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                                referrerPolicy="strict-origin-when-cross-origin"
-                                allowFullScreen
-                            />
-                        </div>
-                    </>
-                )}
-            </dialog>
+            <TrailerDialog trailer={trailer} onClose={() => setTrailer(null)} />
         </div>
     );
 }

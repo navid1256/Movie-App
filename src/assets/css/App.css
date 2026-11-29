@@ -31,6 +31,6 @@
     display: block;
 }
 
-.main-content--home {
+.main-content--hero {
     grid-area: 1 / 1 / -1 / -1;
 }

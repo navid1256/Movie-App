@@ -21,7 +21,8 @@
     white-space: nowrap;
 }
 
-.brand-accent {
+.brand-accent,
+.navbar-brand:hover {
     color: #e50925;
 }
 

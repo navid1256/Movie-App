@@ -99,7 +99,7 @@ function CarouselSkeleton({ title }) {
     );
 }
 
-export default function MovieCarousel({ category, list }) {
+export default function MovieCarousel({ category, list, showViewAll = true, emptyMessage }) {
     const { slug, title } = category;
     const headingId = `category-${slug}`;
 
@@ -107,15 +107,17 @@ export default function MovieCarousel({ category, list }) {
         <section className="movie-shelf" aria-labelledby={headingId} aria-busy={list.loading}>
             <header className="movie-shelf-header">
                 <h2 id={headingId}>{title}</h2>
-                <Link className="catalog-action" to={`/movies/${slug}`} aria-label={`View all ${title}`}>
-                    View All
-                </Link>
+                {showViewAll && (
+                    <Link className="catalog-action" to={`/movies/${slug}`} aria-label={`View all ${title}`}>
+                        View All
+                    </Link>
+                )}
             </header>
             {list.loading ? (
                 <CarouselSkeleton title={title} />
             ) : (
                 <>
-                    <MovieListStatus {...list} />
+                    <MovieListStatus {...list} emptyMessage={emptyMessage} />
                     {list.movies.length > 0 && (
                         <CarouselTrack id={`carousel-${slug}`} movies={list.movies} title={title} />
                     )}

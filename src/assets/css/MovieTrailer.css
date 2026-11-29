@@ -1,0 +1,125 @@
+.watch-trailer-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 3.1rem;
+    padding: 0.75rem 1.4rem;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 999px;
+    background: #d20824;
+    color: #ffffff;
+    font: inherit;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.watch-trailer-button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    background: #ed1733;
+    border-color: rgba(255, 255, 255, 0.12);
+}
+
+.watch-trailer-button:disabled {
+    cursor: wait;
+    opacity: 0.8;
+}
+
+.watch-trailer-button:focus-visible,
+.trailer-close-button:focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: 3px;
+}
+
+.watch-trailer-button svg {
+    width: 1.1rem;
+    height: 1.1rem;
+    fill: currentColor;
+}
+
+.trailer-dialog {
+    width: min(900px, calc(100% - 2rem));
+    max-width: none;
+    max-height: calc(100% - 2rem);
+    margin: auto;
+    padding: 1rem;
+    overflow: auto;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 1rem;
+    background: #10131b;
+    color: #ffffff;
+}
+
+.trailer-dialog::backdrop {
+    background: rgba(3, 5, 10, 0.82);
+    backdrop-filter: blur(8px);
+}
+
+.trailer-dialog-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.8rem;
+}
+
+.trailer-dialog-header h2 {
+    margin: 0;
+    color: #ffffff;
+    font-size: 1.25rem;
+}
+
+.trailer-close-button {
+    display: grid;
+    flex: 0 0 auto;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    cursor: pointer;
+    transition: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.trailer-close-button,
+.trailer-close-button:hover {
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.trailer-close-button:focus:not(:focus-visible) {
+    outline: none;
+}
+
+@media (hover: hover) {
+    .trailer-close-button:hover {
+        color: #ff334f;
+    }
+}
+
+.trailer-close-button svg {
+    width: 1.15rem;
+    height: 1.15rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-width: 1.8;
+}
+
+.trailer-frame {
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    border-radius: 0.65rem;
+    background: #000000;
+}
+
+.trailer-frame iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}

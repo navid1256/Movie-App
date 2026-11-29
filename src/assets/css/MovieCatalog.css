@@ -1,8 +1,12 @@
 .movie-shelf,
 .catalog-page {
     --catalog-gutter: clamp(1rem, 4.2vw, 4.5rem);
-    --catalog-card-width: min(100%, clamp(300px, 23vw, 22rem));
     color: #ffffff;
+}
+
+.carousel-track,
+.catalog-page {
+    --catalog-card-width: min(100%, clamp(300px, 23vw, 22rem));
 }
 
 .movie-shelf + .movie-shelf {
@@ -157,7 +161,9 @@
     padding: 0;
     place-items: center;
     border-radius: 50%;
-    background: #10131b;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
     color: #ffffff;
     transform: translateY(-50%);
@@ -167,7 +173,7 @@
 
 .carousel-arrow,
 .carousel-arrow:hover {
-    border: 1px solid rgba(255, 255, 255, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.16);
 }
 
 .carousel-arrow:focus:not(:focus-visible) {
@@ -192,11 +198,11 @@
 }
 
 .carousel-arrow--previous {
-    left: max(0.25rem, calc(var(--catalog-gutter) - 1.5rem));
+    left: max(0.25rem, calc(var(--catalog-gutter, 0px) - 1.5rem));
 }
 
 .carousel-arrow--next {
-    right: max(0.25rem, calc(var(--catalog-gutter) - 1.5rem));
+    right: max(0.25rem, calc(var(--catalog-gutter, 0px) - 1.5rem));
 }
 
 .carousel-arrow--previous::before {
@@ -227,7 +233,7 @@
 }
 
 @media (max-width: 600px) {
-    .movie-shelf,
+    .carousel-track,
     .catalog-page {
         --catalog-card-width: 100%;
     }
