@@ -62,7 +62,10 @@
     grid-auto-columns: var(--catalog-card-width);
     gap: 1.5rem;
     margin-inline: var(--catalog-gutter);
+    margin-block: 0;
+    padding-inline: 0;
     padding-block: 0.5rem 0.75rem;
+    list-style: none;
     overflow: hidden;
     scroll-snap-type: x mandatory;
 }
@@ -70,6 +73,65 @@
 .carousel-slide {
     min-width: 0;
     scroll-snap-align: start;
+}
+
+.catalog-skeleton-announcement {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.movie-card-skeleton {
+    height: 100%;
+    overflow: hidden;
+    border-radius: 8px;
+    background: #1a1a1a;
+}
+
+.movie-card-skeleton__poster {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+}
+
+.movie-card-skeleton__details {
+    display: grid;
+    gap: 0.75rem;
+    padding: 1rem;
+}
+
+.movie-card-skeleton__line {
+    height: 0.9rem;
+    border-radius: 999px;
+}
+
+.movie-card-skeleton__line--title {
+    width: 80%;
+}
+
+.movie-card-skeleton__line--meta {
+    width: 45%;
+    height: 0.75rem;
+}
+
+.movie-card-skeleton__poster,
+.movie-card-skeleton__line {
+    background: linear-gradient(90deg, #222832 25%, #303845 50%, #222832 75%);
+    background-size: 200% 100%;
+    animation: catalog-skeleton-shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes catalog-skeleton-shimmer {
+    from {
+        background-position: 100% 0;
+    }
+
+    to {
+        background-position: -100% 0;
+    }
 }
 
 .carousel-slide .movie-title {
@@ -154,6 +216,13 @@
 @media (prefers-reduced-motion: no-preference) {
     .carousel-track {
         scroll-behavior: smooth;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .movie-card-skeleton__poster,
+    .movie-card-skeleton__line {
+        animation: none;
     }
 }
 

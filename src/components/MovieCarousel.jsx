@@ -60,20 +60,42 @@ function CarouselTrack({ movies, title, id }) {
                 tabIndex={canScrollForward ? 0 : -1}
                 onClick={() => canScrollForward && scroll(1)}
             />
-            <div
+            <ul
                 id={id}
                 className="carousel-track"
-                role="group"
                 aria-label={`${title} film cards`}
                 ref={trackRef}
             >
                 {movies.map((movie) => (
-                    <div className="carousel-slide" key={movie.id}>
+                    <li className="carousel-slide" key={movie.id}>
                         <MovieCard movie={movie} />
+                    </li>
+                ))}
+            </ul>
+        </div>
+    );
+}
+
+function CarouselSkeleton({ title }) {
+    return (
+        <>
+            <output className="catalog-skeleton-announcement">
+                Loading {title} movies...
+            </output>
+            <div className="carousel-track" aria-hidden="true">
+                {Array.from({ length: 5 }, (_, index) => (
+                    <div className="carousel-slide" key={index}>
+                        <div className="movie-card-skeleton">
+                            <div className="movie-card-skeleton__poster" />
+                            <div className="movie-card-skeleton__details">
+                                <div className="movie-card-skeleton__line movie-card-skeleton__line--title" />
+                                <div className="movie-card-skeleton__line movie-card-skeleton__line--meta" />
+                            </div>
+                        </div>
                     </div>
                 ))}
             </div>
-        </div>
+        </>
     );
 }
 
@@ -82,16 +104,22 @@ export default function MovieCarousel({ category, list }) {
     const headingId = `category-${slug}`;
 
     return (
-        <section className="movie-shelf" aria-labelledby={headingId}>
+        <section className="movie-shelf" aria-labelledby={headingId} aria-busy={list.loading}>
             <header className="movie-shelf-header">
                 <h2 id={headingId}>{title}</h2>
                 <Link className="catalog-action" to={`/movies/${slug}`} aria-label={`View all ${title}`}>
                     View All
                 </Link>
             </header>
-            <MovieListStatus {...list} />
-            {list.movies.length > 0 && (
-                <CarouselTrack id={`carousel-${slug}`} movies={list.movies} title={title} />
+            {list.loading ? (
+                <CarouselSkeleton title={title} />
+            ) : (
+                <>
+                    <MovieListStatus {...list} />
+                    {list.movies.length > 0 && (
+                        <CarouselTrack id={`carousel-${slug}`} movies={list.movies} title={title} />
+                    )}
+                </>
             )}
         </section>
     );

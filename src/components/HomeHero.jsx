@@ -98,9 +98,9 @@ export default function HomeHero({
                 )}
 
                 {trailerError && (
-                    <p className="trailer-message" role="status">
+                    <output className="trailer-message">
                         {trailerError}
-                    </p>
+                    </output>
                 )}
             </div>
 
