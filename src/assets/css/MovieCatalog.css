@@ -1,0 +1,244 @@
+.movie-shelf,
+.catalog-page {
+    --catalog-gutter: clamp(1rem, 4.2vw, 4.5rem);
+    --catalog-card-width: min(100%, clamp(300px, 23vw, 22rem));
+    color: #ffffff;
+}
+
+.movie-shelf + .movie-shelf {
+    margin-top: 2rem;
+}
+
+.movie-shelf-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin: 0 var(--catalog-gutter) 0.5rem;
+}
+
+.movie-shelf-header h2 {
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+    line-height: 1.2;
+}
+
+.catalog-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 999px;
+    background: #1a1a1a;
+    color: #ffffff;
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+    white-space: nowrap;
+}
+
+.catalog-action:hover:not(:disabled) {
+    border-color: #ff6173;
+    color: #ffffff;
+}
+
+.catalog-action:focus-visible,
+.carousel-arrow:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
+}
+
+.catalog-action:disabled {
+    cursor: default;
+    opacity: 0.45;
+}
+
+.carousel {
+    position: relative;
+}
+
+.carousel-track {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: var(--catalog-card-width);
+    gap: 1.5rem;
+    margin-inline: var(--catalog-gutter);
+    padding-block: 0.5rem 0.75rem;
+    overflow: hidden;
+    scroll-snap-type: x mandatory;
+}
+
+.carousel-slide {
+    min-width: 0;
+    scroll-snap-align: start;
+}
+
+.carousel-slide .movie-title {
+    display: -webkit-box;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+.carousel-slide .movie-meta {
+    flex-wrap: wrap;
+    gap: 0.25rem 0.75rem;
+}
+
+.carousel-arrow {
+    position: absolute;
+    z-index: 1;
+    top: 42%;
+    display: grid;
+    width: 3rem;
+    height: 3rem;
+    padding: 0;
+    place-items: center;
+    border-radius: 50%;
+    background: #10131b;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    color: #ffffff;
+    transform: translateY(-50%);
+    transition: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.carousel-arrow,
+.carousel-arrow:hover {
+    border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.carousel-arrow:focus:not(:focus-visible) {
+    outline: none;
+}
+
+.carousel-arrow::before {
+    width: 0.625rem;
+    height: 0.625rem;
+    border-block-start: 2px solid currentColor;
+    border-inline-end: 2px solid currentColor;
+    content: "";
+}
+
+.carousel-arrow[aria-disabled="true"] {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.carousel-arrow[aria-disabled="true"]:focus-visible {
+    opacity: 0.65;
+}
+
+.carousel-arrow--previous {
+    left: max(0.25rem, calc(var(--catalog-gutter) - 1.5rem));
+}
+
+.carousel-arrow--next {
+    right: max(0.25rem, calc(var(--catalog-gutter) - 1.5rem));
+}
+
+.carousel-arrow--previous::before {
+    transform: translateX(2px) rotate(-135deg);
+}
+
+.carousel-arrow--next::before {
+    transform: translateX(-2px) rotate(45deg);
+}
+
+@media (hover: hover) {
+    .carousel-arrow:hover:not([aria-disabled="true"]) {
+        color: #ff334f;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .carousel-track {
+        scroll-behavior: smooth;
+    }
+}
+
+@media (max-width: 600px) {
+    .movie-shelf,
+    .catalog-page {
+        --catalog-card-width: 100%;
+    }
+
+    .carousel-arrow {
+        width: 2.75rem;
+        height: 2.75rem;
+    }
+}
+
+.catalog-page {
+    min-height: 100%;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, var(--catalog-card-width));
+    gap: 1.5rem;
+    align-content: start;
+    justify-content: center;
+    padding: 2rem var(--catalog-gutter);
+    background: #10131b;
+}
+
+.catalog-page > :is(.catalog-page-header, .catalog-status, .catalog-pagination) {
+    grid-column: 1 / -1;
+}
+
+.catalog-page-header h1 {
+    font-size: clamp(2rem, 4vw, 3.2rem);
+}
+
+.catalog-page-header h1:focus {
+    outline: none;
+}
+
+.catalog-page .movie-title {
+    overflow-wrap: anywhere;
+}
+
+.catalog-page .movie-meta {
+    margin-block-start: auto;
+}
+
+.catalog-status {
+    margin: 1rem var(--catalog-gutter);
+}
+
+.catalog-page .catalog-status {
+    margin-inline: 0;
+}
+
+.catalog-error {
+    margin-bottom: 0.75rem;
+    color: #ffb3bd;
+}
+
+.movies-grid {
+    display: grid;
+    gap: 1.5rem;
+}
+
+.home-results .movies-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    padding: 1rem;
+}
+
+.catalog-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+}
+
+@media (max-width: 480px) {
+    .catalog-page {
+        padding-block: 1rem;
+    }
+
+    .catalog-page .movie-meta {
+        flex-wrap: wrap;
+        gap: 0.25rem 0.75rem;
+    }
+}

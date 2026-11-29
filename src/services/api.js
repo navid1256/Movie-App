@@ -1,26 +1,32 @@
-
-export const getPopularMovies = async () => {
-    const response = await fetch(`${import.meta.env.VITE_TMDB_BASE_URL}/movie/popular?api_key=${import.meta.env.VITE_TMDB_API_KEY}`);
-    const data = await response.json();
-    return data.results;
-}
-
-export const searchMovies = async (query) => {
-    const response = await fetch(`${import.meta.env.VITE_TMDB_BASE_URL}/search/movie?api_key=${import.meta.env.VITE_TMDB_API_KEY}&query=${encodeURIComponent(query)}`);
-    const data = await response.json();
-    return data.results;
-}
-
-export const getMovieTrailer = async (movieId) => {
-    const response = await fetch(
-        `${import.meta.env.VITE_TMDB_BASE_URL}/movie/${movieId}/videos?api_key=${import.meta.env.VITE_TMDB_API_KEY}`
-    );
+async function fetchTmdb(endpoint, params = {}, signal) {
+    const query = new URLSearchParams({
+        ...params,
+        api_key: import.meta.env.VITE_TMDB_API_KEY,
+    });
+    const response = await fetch(`${import.meta.env.VITE_TMDB_BASE_URL}${endpoint}?${query}`, { signal });
 
     if (!response.ok) {
-        throw new Error(`TMDB trailer request failed: ${response.status}`);
+        throw new Error(`TMDB request failed: ${response.status}`);
     }
 
-    const { results } = await response.json();
+    return response.json();
+}
+
+export const getMovieList = async (endpoint, page, signal) => {
+    const data = await fetchTmdb(endpoint, { page }, signal);
+    if (!Array.isArray(data?.results)) {
+        throw new Error("TMDB response has no movie list");
+    }
+    return data;
+};
+
+export const searchMovies = async (query) => {
+    const { results } = await fetchTmdb("/search/movie", { query });
+    return results;
+};
+
+export const getMovieTrailer = async (movieId) => {
+    const { results } = await fetchTmdb(`/movie/${movieId}/videos`);
     const trailer = results.find(
         (video) => video.site === "YouTube" && video.type === "Trailer" && video.official
     ) ?? results.find(

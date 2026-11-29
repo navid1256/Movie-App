@@ -1,10 +1,16 @@
 .navbar {
-    background-color: #000000;
-    padding: 1rem 2rem;
+    position: relative;
+    z-index: 20;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    min-height: 4.5rem;
+    padding: 0 clamp(1.25rem, 4vw, 4rem);
+    background: rgba(255, 255, 255, 0.1);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 12px 32px rgba(5, 8, 18, 0.16);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
 }
 
 .navbar-brand {
@@ -46,22 +52,10 @@
     background-color: rgba(255, 255, 255, 0.1);
 }
 
-.app-shell--home .navbar {
-    position: absolute;
-    inset: 0 0 auto;
-    z-index: 20;
-    min-height: 4.5rem;
-    padding: 0 clamp(1.25rem, 4vw, 4rem);
-    background: rgba(255, 255, 255, 0.1);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
-    box-shadow: 0 12px 32px rgba(5, 8, 18, 0.16);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-}
-
 @media (max-width: 768px) {
     .navbar {
-        padding: 1rem;
+        min-height: 4rem;
+        padding: 0 1rem;
     }
 
     .navbar-brand {
@@ -74,10 +68,5 @@
 
     .nav-link {
         padding: 0.5rem;
-    }
-
-    .app-shell--home .navbar {
-        min-height: 4rem;
-        padding: 0 1rem;
     }
 }

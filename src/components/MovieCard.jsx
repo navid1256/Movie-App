@@ -1,7 +1,7 @@
 import "../assets/css/MovieCard.css"
 import { useMovieContext } from "../contexts/useMovieContext"
 
-function MovieCard({ movie }) {
+function MovieCard({ movie, titleTag: Title = "h3" }) {
     const { addFavorite, removeFavorite, isFavorite } = useMovieContext();
     const favorite = isFavorite(movie.id);
     const rating = Number.isFinite(movie.vote_average)
@@ -21,7 +21,7 @@ function MovieCard({ movie }) {
         <div className="movie-card">
             <div className="movie-poster">
                 {movie.poster_path ? (
-                    <img src={`https://image.tmdb.org/t/p/w500${movie.poster_path}`} alt={movie.title} />
+                    <img src={`https://image.tmdb.org/t/p/w500${movie.poster_path}`} alt={movie.title} loading="lazy" />
                 ) : (
                     <div className="movie-poster-placeholder" role="img" aria-label={`Poster unavailable for ${movie.title}`}>
                         <span>Poster unavailable</span>
@@ -31,6 +31,7 @@ function MovieCard({ movie }) {
                     <button
                         type="button"
                         className={`favorite-btn ${favorite ? 'favorited' : ''}`}
+                        aria-label={`Favorite ${movie.title}`}
                         aria-pressed={favorite}
                         onClick={onFavoriteClick}
                     >
@@ -39,7 +40,7 @@ function MovieCard({ movie }) {
                 </div>
             </div>
             <div className="movie-info">
-                <h3>{movie.title}</h3>
+                <Title className="movie-title">{movie.title}</Title>
                 <div className="movie-meta">
                     <p>{movie.release_date}</p>
                     {rating !== null && (

@@ -1,12 +1,24 @@
 .app-shell {
-    position: relative;
     min-height: 100vh;
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template:
+        "header" auto
+        "main" 1fr
+        / minmax(0, 1fr);
+}
+
+.app-shell::before,
+.app-shell > .navbar {
+    grid-area: header;
+}
+
+.app-shell::before {
+    background: #10131b;
+    content: "";
 }
 
 .main-content {
-    flex: 1;
+    grid-area: main;
     padding: 2rem;
     box-sizing: border-box;
     width: 100%;
@@ -14,7 +26,11 @@
     flex-direction: column;
 }
 
-.main-content--home {
+.main-content--full-width {
     padding: 0;
     display: block;
+}
+
+.main-content--home {
+    grid-area: 1 / 1 / -1 / -1;
 }
