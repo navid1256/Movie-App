@@ -1,60 +1,18 @@
-.favorites {
-    padding: 2rem;
-    width: 100%;
-    box-sizing: border-box;
-}
-
-.favorites h2 {
-    margin-bottom: 2rem;
-    text-align: center;
-    font-size: 2.5rem;
-    color: #e50914;
-    text-shadow: none;
-}
-
-.favorites .movie-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
-    gap: 1.5rem;
-    width: 100%;
-    box-sizing: border-box;
-}
-
 .favorites-empty {
-    text-align: center;
-    padding: 4rem 2rem;
-    background-color: rgba(255, 255, 255, 0.05);
+    width: 100%;
+    max-width: 36rem;
+    margin-block: 0;
+    padding: clamp(1.25rem, 4vw, 2rem);
+    border: 1px solid rgba(255, 255, 255, 0.14);
     border-radius: 12px;
-    margin: 2rem auto;
-    max-width: 600px;
+    background: #1a1a1a;
 }
 
 .favorites-empty h2 {
-    margin-bottom: 1rem;
-    font-size: 2rem;
-    color: #e50914;
+    font-size: 1.5rem;
 }
 
 .favorites-empty p {
-    color: #999;
-    font-size: 1.2rem;
-    line-height: 1.6;
-}
-
-
-/* Animation for new favorites being added */
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.favorites .movie-grid > * {
-    animation: fadeIn 0.3s ease-out forwards;
+    margin-block: 0.5rem 1.25rem;
+    color: #b6bcc8;
 }

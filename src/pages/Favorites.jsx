@@ -1,28 +1,28 @@
+import { Link } from "react-router-dom";
 import "../assets/css/Favorites.css";
+import "../assets/css/MovieCatalog.css";
 import { useMovieContext } from "../contexts/useMovieContext";
 import MovieCard from "../components/movies/MovieCard";
 
 function Favorites() {
     const { favorites } = useMovieContext();
 
-    if (favorites.length === 0) {
-        return (
-            <div className="favorites-empty">
-                <h2>No favorite movie Yet</h2>
-                <p>Start adding movies to your favorites and they will appear here</p>
-            </div>
-        );
-    }
-
     return (
-        <div className="favorites">
-            <h2>My Favorite Movies</h2>
-            <div className="movie-grid">
-                {favorites.map((movie) => (
-                    <MovieCard key={movie.id} movie={movie} />
-                ))}
-            </div>
-        </div>
+        <section className="catalog-page" aria-labelledby="favorites-heading">
+            <header className="catalog-page-header">
+                <h1 id="favorites-heading">Favorites</h1>
+            </header>
+            {favorites.map((movie) => (
+                <MovieCard key={movie.id} movie={movie} titleTag="h2" />
+            ))}
+            {favorites.length === 0 && (
+                <div className="catalog-status favorites-empty">
+                    <h2>No favorites yet</h2>
+                    <p>Tap the heart on any movie to save it here.</p>
+                    <Link to="/" className="catalog-action">Browse movies</Link>
+                </div>
+            )}
+        </section>
     );
 }
 

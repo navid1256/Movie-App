@@ -13,7 +13,7 @@ import { MovieProvider } from './contexts/MovieProvider'
 function App() {
   const { pathname } = useLocation();
   const hasHero = pathname === "/" || /^\/movies\/[1-9]\d*\/?$/.test(pathname);
-  const isFullWidth = hasHero || pathname.startsWith("/movies/");
+  const isFullWidth = hasHero || pathname.startsWith("/movies/") || /^\/favorites\/?$/i.test(pathname);
 
   return (
     <MovieProvider>
