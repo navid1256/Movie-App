@@ -1,10 +1,10 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useParams } from "react-router-dom";
-import MovieCast from "../components/MovieCast";
-import MovieDetailsHero from "../components/MovieDetailsHero";
-import MovieReviews, { MovieRating } from "../components/MovieReviews";
-import SimilarMovies from "../components/SimilarMovies";
-import TrailerDialog from "../components/TrailerDialog";
+import MovieCast from "../components/movie-details/MovieCast";
+import MovieDetailsHero from "../components/movie-details/MovieDetailsHero";
+import MovieReviews, { MovieRating } from "../components/movie-details/MovieReviews";
+import SimilarMovies from "../components/movie-details/SimilarMovies";
+import TrailerDialog from "../components/trailer/TrailerDialog";
 import { getMovieDetails, selectTrailerKey } from "../services/api";
 import "../assets/css/MovieDetails.css";
 

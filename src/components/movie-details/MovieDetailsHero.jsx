@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { getTmdbImage } from "../services/api";
-import MovieFavoriteButton from "./MovieFavoriteButton";
-import WatchTrailerButton from "./WatchTrailerButton";
+import { getTmdbImage } from "../../services/api";
+import MovieFavoriteButton from "../movies/MovieFavoriteButton";
+import WatchTrailerButton from "../trailer/WatchTrailerButton";
 
 function formatRuntime(minutes) {
     if (!Number.isInteger(minutes) || minutes <= 0) return null;

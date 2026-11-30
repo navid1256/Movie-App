@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import MovieCard from "./MovieCard";
 import MovieListStatus from "./MovieListStatus";
-import "../assets/css/MovieCatalog.css";
+import "../../assets/css/MovieCatalog.css";
 
 function CarouselTrack({ movies, title, id }) {
     const trackRef = useRef(null);

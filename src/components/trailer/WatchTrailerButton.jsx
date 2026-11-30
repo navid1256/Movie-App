@@ -1,4 +1,4 @@
-import "../assets/css/MovieTrailer.css";
+import "../../assets/css/MovieTrailer.css";
 
 export default function WatchTrailerButton({ onClick, loading = false }) {
     return (

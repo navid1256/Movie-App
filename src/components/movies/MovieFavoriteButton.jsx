@@ -1,4 +1,4 @@
-import { useMovieContext } from "../contexts/useMovieContext";
+import { useMovieContext } from "../../contexts/useMovieContext";
 
 export default function MovieFavoriteButton({ movie, className = "favorite-btn", children = "❤" }) {
     const { addFavorite, removeFavorite, isFavorite } = useMovieContext();

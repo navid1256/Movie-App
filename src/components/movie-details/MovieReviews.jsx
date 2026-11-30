@@ -1,4 +1,4 @@
-import { getTmdbImage } from "../services/api";
+import { getTmdbImage } from "../../services/api";
 import MovieAvatar from "./MovieAvatar";
 
 const reviewDate = new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZone: "UTC" });

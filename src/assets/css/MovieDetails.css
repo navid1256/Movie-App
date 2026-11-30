@@ -212,7 +212,7 @@
     border-top: 1px solid rgba(255, 255, 255, 0.14);
 }
 
-.movie-details-section h2 {
+.movie-details-section > h2 {
     margin-block-end: 1rem;
     font-size: clamp(1.3rem, 2.25vw, 1.75rem);
 }
@@ -356,14 +356,8 @@
     color: #ff8191;
 }
 
-.movie-details-similar .carousel-track {
-    gap: 1rem;
-    margin-inline: 0;
-}
-
-.movie-details-similar .carousel-slide h3 {
-    margin: 0;
-    font-size: 0.9rem;
+.movie-details-similar > .movie-shelf {
+    margin-inline: calc(-1 * var(--catalog-gutter));
 }
 
 .movie-details-state {

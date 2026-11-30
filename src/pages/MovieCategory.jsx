@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { useSearchParams } from "react-router-dom";
-import MovieCard from "../components/MovieCard";
-import MovieListStatus from "../components/MovieListStatus";
+import MovieCard from "../components/movies/MovieCard";
+import MovieListStatus from "../components/movies/MovieListStatus";
 import { MAX_MOVIE_PAGE, useMovieList } from "../hooks/useMovieList";
 import "../assets/css/MovieCatalog.css";
 

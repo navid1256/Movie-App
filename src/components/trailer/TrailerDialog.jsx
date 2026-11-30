@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef } from "react";
-import "../assets/css/MovieTrailer.css";
+import "../../assets/css/MovieTrailer.css";
 
 export default function TrailerDialog({ trailer, onClose }) {
     const dialogRef = useRef(null);

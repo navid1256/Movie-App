@@ -1,6 +1,6 @@
 import "../assets/css/Favorites.css";
 import { useMovieContext } from "../contexts/useMovieContext";
-import MovieCard from "../components/MovieCard";
+import MovieCard from "../components/movies/MovieCard";
 
 function Favorites() {
     const { favorites } = useMovieContext();

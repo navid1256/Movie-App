@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
-import MovieCard from "../components/MovieCard";
-import MovieCarousel from "../components/MovieCarousel";
+import MovieCard from "../components/movies/MovieCard";
+import MovieCarousel from "../components/movies/MovieCarousel";
 import { useMovieList } from "../hooks/useMovieList";
 import { getMovieTrailer, searchMovies } from "../services/api";
 import { movieCategories } from "../services/movieCategories";
-import HomeHero from "../components/HomeHero";
-import TrailerDialog from "../components/TrailerDialog";
+import HomeHero from "../components/home/HomeHero";
+import TrailerDialog from "../components/trailer/TrailerDialog";
 import "../assets/css/Home.css";
 
 const popularCategory = movieCategories.find(({ slug }) => slug === "popular");

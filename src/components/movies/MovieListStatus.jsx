@@ -1,4 +1,4 @@
-export default function MovieListStatus({ loading, error, movies, retry }) {
+export default function MovieListStatus({ loading, error, movies, retry, emptyMessage = "No movies found." }) {
     if (loading) return <p className="catalog-status" role="status">Loading movies...</p>;
 
     if (error) {
@@ -11,7 +11,7 @@ export default function MovieListStatus({ loading, error, movies, retry }) {
     }
 
     if (movies.length === 0) {
-        return <p className="catalog-status" role="status">No movies found.</p>;
+        return <p className="catalog-status" role="status">{emptyMessage}</p>;
     }
 
     return null;

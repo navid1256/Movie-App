@@ -5,7 +5,8 @@ import MovieCategory from './pages/MovieCategory'
 import MovieDetails from './pages/MovieDetails'
 import { movieCategories } from './services/movieCategories'
 import { Routes, Route, useLocation } from "react-router-dom"
-import NavBar from './components/NavBar'
+import NavBar from './components/layout/NavBar'
+import Footer from './components/layout/Footer'
 import { MovieProvider } from './contexts/MovieProvider'
 
 
@@ -32,6 +33,7 @@ function App() {
             ))}
           </Routes>
         </main>
+        <Footer />
       </div>
     </MovieProvider>
   )

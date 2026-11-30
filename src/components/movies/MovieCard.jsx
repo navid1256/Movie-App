@@ -1,6 +1,6 @@
-import "../assets/css/MovieCard.css"
+import "../../assets/css/MovieCard.css"
 import { Link } from "react-router-dom"
-import { getTmdbImage } from "../services/api"
+import { getTmdbImage } from "../../services/api"
 import MovieFavoriteButton from "./MovieFavoriteButton"
 
 function MovieCard({ movie, titleTag: Title = "h3" }) {

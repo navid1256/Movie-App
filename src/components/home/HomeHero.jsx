@@ -1,4 +1,4 @@
-import WatchTrailerButton from "./WatchTrailerButton";
+import WatchTrailerButton from "../trailer/WatchTrailerButton";
 
 const MOVIE_GENRES = {
     12: "Adventure",

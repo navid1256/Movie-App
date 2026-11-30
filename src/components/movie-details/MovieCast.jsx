@@ -1,4 +1,4 @@
-import { getTmdbImage } from "../services/api";
+import { getTmdbImage } from "../../services/api";
 import MovieAvatar from "./MovieAvatar";
 
 export default function MovieCast({ cast = [], crew = [] }) {
