@@ -1,16 +1,72 @@
-# React + Vite
+# Movie App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Movie App is a React movie discovery site powered by The Movie Database (TMDB). Browse what's trending, search by title, watch trailers, and save films to your Favorites.
 
-Currently, two official plugins are available:
+**[Open the live demo on Vercel](https://movie-app-ruddy-nine.vercel.app/)**
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- **Browse films** in five Home carousels covering Trending This Week, Popular Movies, Now Playing, Top Rated, and Upcoming. Use **View All** to open a paginated category.
+- **Search by title** from the Home page.
+- **Explore movie details** with a synopsis, genres, TMDB ratings, cast and crew, recent reviews, and similar films. Play a YouTube trailer when one is available.
+- **Save favorites** using the heart on a movie card or detail page. The list persists across reloads in the same browser and site through `localStorage`.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+The app uses React, React Router, Vite, JavaScript, and CSS. Movie data comes directly from the TMDB v3 API.
 
-## Expanding the ESLint configuration
+## Run locally
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Use Node.js 20.19 or later on the 20.x line, or Node.js 22.12 or newer. You'll also need npm and a [TMDB v3 API key](https://developer.themoviedb.org/docs/authentication-application).
+
+1. Clone the repository and install dependencies.
+
+   ```sh
+   git clone https://github.com/navid1256/Movie-App.git
+   cd Movie-App
+   npm ci
+   ```
+
+2. Create `.env` in the project root using [`.env.example`](.env.example). On PowerShell, use `Copy-Item .env.example .env`. Set the following values and replace the placeholder with your own **API Key** from TMDB's API settings.
+
+   ```dotenv
+   VITE_TMDB_BASE_URL=https://api.themoviedb.org/3
+   VITE_TMDB_API_KEY=your_api_key_here
+   ```
+
+   Keep `.env` out of Git. Vite exposes `VITE_` variables to the browser, so values used here are visible in the built app.
+
+3. Start the development server and open the local URL printed by Vite, usually [http://127.0.0.1:5173](http://127.0.0.1:5173/). Verify that the Home carousels load movie posters.
+
+   ```sh
+   npm run dev
+   ```
+
+## Build and preview
+
+| Command | Purpose |
+| --- | --- |
+| `npm run lint` | Check the code with ESLint. |
+| `npm run build` | Create the production bundle in `dist/`. |
+| `npm run preview` | Serve the bundle locally after building. |
+
+## Deploy to Vercel
+
+1. Import the Git repository into Vercel. Use the **Vite** preset and the repository root as the project root.
+2. Set `VITE_TMDB_BASE_URL` and `VITE_TMDB_API_KEY` under **Environment Variables**. Add them to Production and to Preview if you use preview deployments.
+3. Deploy with `npm run build` as the build command and `dist` as the output directory.
+
+The rewrite in [`vercel.json`](vercel.json) serves `index.html` for client-side routes, so React Router can handle direct links and refreshes on pages such as `/favorites` and `/movies/1726`. After deploying, check the Home page and open a movie URL directly. [Vite on Vercel](https://vercel.com/docs/frameworks/frontend/vite#using-vite-to-make-spas)
+
+## Project structure
+
+| Path | Contents |
+| --- | --- |
+| [`src/pages/`](src/pages) | Home, category, movie detail, and Favorites routes. |
+| [`src/components/`](src/components) | Shared layout, movie cards, carousels, hero sections, and trailer dialog. |
+| [`src/services/`](src/services) | TMDB requests and movie category definitions. |
+| [`src/hooks/`](src/hooks) | Movie list loading and pagination support. |
+| [`src/contexts/`](src/contexts) | Shared Favorites state and browser storage. |
+| [`src/assets/css/`](src/assets/css) | Global and component styles. |
+
+## Credits
+
+Movie data and images are provided by [The Movie Database (TMDB)](https://www.themoviedb.org/). Trailers are embedded from YouTube when available.
