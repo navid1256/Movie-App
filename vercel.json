@@ -1,7 +1,11 @@
 {
     "rewrites": [
         {
-            "source": "/(.*)",
+            "source": "/favorites",
+            "destination": "/index.html"
+        },
+        {
+            "source": "/movies/:path*",
             "destination": "/index.html"
         }
     ]

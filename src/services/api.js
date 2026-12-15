@@ -1,9 +1,6 @@
 async function fetchTmdb(endpoint, params = {}, signal) {
-    const query = new URLSearchParams({
-        ...params,
-        api_key: import.meta.env.VITE_TMDB_API_KEY,
-    });
-    const response = await fetch(`${import.meta.env.VITE_TMDB_BASE_URL}${endpoint}?${query}`, { signal });
+    const query = new URLSearchParams({ ...params, path: endpoint });
+    const response = await fetch(`/api/tmdb?${query}`, { signal });
 
     if (!response.ok) {
         const error = new Error(`TMDB request failed: ${response.status}`);
@@ -28,9 +25,7 @@ export const searchMovies = async (query) => {
 };
 
 export const getMovieDetails = async (movieId, signal) => {
-    const movie = await fetchTmdb(`/movie/${movieId}`, {
-        append_to_response: "credits,videos,release_dates,reviews,similar",
-    }, signal);
+    const movie = await fetchTmdb(`/movie/${movieId}`, {}, signal);
 
     if (!Number.isInteger(movie?.id) || typeof movie.title !== "string") {
         throw new Error("TMDB response has no movie details");
