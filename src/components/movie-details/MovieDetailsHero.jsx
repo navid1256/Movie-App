@@ -39,17 +39,12 @@ export default function MovieDetailsHero({ movie, headingRef, onWatchTrailer }) 
                 <img className="movie-details-backdrop" src={backdrop} alt="" fetchPriority="high" />
             )}
             <div className="movie-details-inner movie-details-hero-content">
-                <div className="movie-details-artwork">
-                    <div className="movie-details-poster movie-poster">
-                        {poster ? (
-                            <img src={poster} alt={`${movie.title} poster`} />
-                        ) : (
-                            <div className="movie-poster-placeholder">Poster unavailable</div>
-                        )}
-                    </div>
-                    {onWatchTrailer ? (
-                        <WatchTrailerButton onClick={onWatchTrailer} />
-                    ) : <p className="movie-details-muted">Trailer unavailable.</p>}
+                <div className="movie-details-poster movie-poster">
+                    {poster ? (
+                        <img src={poster} alt={`${movie.title} poster`} />
+                    ) : (
+                        <div className="movie-poster-placeholder">Poster unavailable</div>
+                    )}
                 </div>
                 <div className="movie-details-intro">
                     <h1 id="movie-details-heading" ref={headingRef} tabIndex={-1}>{movie.title}</h1>
@@ -83,11 +78,18 @@ export default function MovieDetailsHero({ movie, headingRef, onWatchTrailer }) 
                     </svg>
                     <span>Favorite</span>
                 </MovieFavoriteButton>
-                {movie.genres?.length > 0 && (
-                    <ul className="movie-details-genres" aria-label="Genres">
-                        {movie.genres.map((genre) => <li key={genre.id}>{genre.name}</li>)}
-                    </ul>
-                )}
+                <div className="movie-details-actions">
+                    <div className="movie-details-trailer">
+                        {onWatchTrailer ? (
+                            <WatchTrailerButton onClick={onWatchTrailer} />
+                        ) : <p className="movie-details-muted">Trailer unavailable.</p>}
+                    </div>
+                    {movie.genres?.length > 0 && (
+                        <ul className="movie-details-genres" aria-label="Genres">
+                            {movie.genres.map((genre) => <li key={genre.id}>{genre.name}</li>)}
+                        </ul>
+                    )}
+                </div>
             </div>
         </section>
     );
