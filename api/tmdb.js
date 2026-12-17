@@ -23,7 +23,7 @@ export default {
             return Response.json({ error: "Unknown TMDB endpoint" }, { status: 400 });
         }
 
-        const apiKey = process.env.TMDB_API_KEY;
+        const apiKey = process.env.VITE_TMDB_API_KEY;
         if (!apiKey) {
             return Response.json({ error: "TMDB is not configured" }, { status: 500 });
         }
